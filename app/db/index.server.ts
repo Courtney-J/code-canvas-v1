@@ -1,0 +1,28 @@
+import { drizzle } from 'drizzle-orm/better-sqlite3';
+import Database from 'better-sqlite3';
+import * as schema from './schema';
+
+// For Remix, we want to make sure the client is only initialized once
+let db: ReturnType<typeof createClient>;
+
+function createClient() {
+  const sqlite = new Database('sqlite.db');
+  return drizzle(sqlite, { schema });
+}
+
+// Use a singleton pattern for database connections
+declare global {
+  var __db__: ReturnType<typeof createClient>;
+}
+
+// In production, always create a new client. In development, reuse the client
+if (process.env.NODE_ENV === 'production') {
+  db = createClient();
+} else {
+  if (!global.__db__) {
+    global.__db__ = createClient();
+  }
+  db = global.__db__;
+}
+
+export { db };

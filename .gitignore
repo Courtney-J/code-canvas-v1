@@ -1,0 +1,16 @@
+node_modules
+.env
+.env.*
+!.env.example
+sqlite.db
+sqlite.db-journal
+.react-router/
+build/
+dist/
+.DS_Store
+*.log
+.vscode/
+.idea/
+coverage/
+.tsbuildinfo
+
